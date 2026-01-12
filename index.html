@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionCraft Institute | Transform Your Future</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #00d9ff;
+            --secondary: #7b2ff7;
+            --accent: #ff6b9d;
+            --dark: #0a0e27;
+            --darker: #05070f;
+            --light: #ffffff;
+            --gray: #a8b2d1;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(0, 217, 255, 0.1);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+        }
+
+        .bg-animation span:nth-child(1) {
+            left: 25%;
+            width: 80px;
+            height: 80px;
+            animation-delay: 0s;
+        }
+
+        .bg-animation span:nth-child(2) {
+            left: 10%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 2s;
+            animation-duration: 12s;
+        }
+
+        .bg-animation span:nth-child(3) {
+            left: 70%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 4s;
+        }
+
+        .bg-animation span:nth-child(4) {
+            left: 40%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 0s;
+            animation-duration: 18s;
+        }
+
+        .bg-animation span:nth-child(5) {
+            left: 65%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 0s;
+        }
+
+        .bg-animation span:nth-child(6) {
+            left: 75%;
+            width: 110px;
+            height: 110px;
+            animation-delay: 3s;
+        }
+
+        .bg-animation span:nth-child(7) {
+            left: 35%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 7s;
+        }
+
+        .bg-animation span:nth-child(8) {
+            left: 50%;
+            width: 25px;
+            height: 25px;
+            animation-delay: 15s;
+            animation-duration: 45s;
+        }
+
+        .bg-animation span:nth-child(9) {
+            left: 20%;
+            width: 15px;
+            height: 15px;
+            animation-delay: 2s;
+            animation-duration: 35s;
+        }
+
+        .bg-animation span:nth-child(10) {
+            left: 85%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 0s;
+            animation-duration: 11s;
+        }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 0;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.85);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 8%;
+            background: rgba(10, 14, 39, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: all 0.3s;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 8% 4rem;
+            position: relative;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--light) 0%, var(--primary) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInLeft 1s ease;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            animation: fadeInLeft 1.2s ease;
+        }
+
+        .hero-content .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            animation: fadeInLeft 1.4s ease;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            animation: fadeInLeft 1.6s ease;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(123, 47, 247, 0.1));
+            border: 2px solid rgba(0, 217, 255, 0.2);
+            border-radius: 30px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-img-container {
+            position: relative;
+            width: 100%;
+            height: 670px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(123, 47, 247, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .profile-img-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .upload-placeholder {
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            position: relative;
+        }
+
+        .profile-tag {
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 8rem 8%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.05), rgba(123, 47, 247, 0.05));
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 25px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 217, 255, 0.2);
+            border-color: var(--primary);
+        }
+
+        .about-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .about-card p {
+            color: var(--gray);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        /* Courses Section */
+        .courses {
+            padding: 8rem 8%;
+            background: linear-gradient(180deg, var(--dark) 0%, var(--darker) 100%);
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .course-card {
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.8), rgba(10, 14, 39, 0.4));
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 25px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .course-card:hover::before {
+            left: 100%;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 217, 255, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .course-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .course-card h3 {
+            font-size: 1.5rem;
+            color: var(--light);
+        }
+        
+        .course-card p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .course-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .course-feature i {
+            color: var(--primary);
+        }
+        
+        .course-price {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1.5rem 0;
+        }
+        
+        .premium-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Speaker Section */
+        .speaker {
+            padding: 8rem 8%;
+        }
+
+        .speaker-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.05), rgba(123, 47, 247, 0.05));
+            border: 2px solid rgba(0, 217, 255, 0.2);
+            border-radius: 30px;
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .speaker-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.05) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        .speaker-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .speaker-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .speaker-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        
+        .speaker-topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .topic-card {
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 217, 255, 0.15);
+            border-color: var(--primary);
+        }
+
+        .topic-card i {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .topic-card h4 {
+            color: var(--light);
+            font-size: 1.1rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 8rem 8%;
+            background: linear-gradient(180deg, var(--dark) 0%, var(--darker) 100%);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.05), rgba(123, 47, 247, 0.05));
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.2);
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .contact-card p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 3rem 8%;
+            text-align: center;
+            border-top: 1px solid rgba(0, 217, 255, 0.1);
+        }
+        
+        footer p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(123, 47, 247, 0.1));
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero {
+                padding: 6rem 5% 3rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .speaker-container {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <i class="fas fa-rocket"></i>
+            VisionCraft
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#speaker">Speaker</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Transform Your Tech Journey</h1>
+                <p class="subtitle">
+                    From <span class="highlight">Class 11th to Industry-Ready Developer</span> | 
+                    AI-Powered Learning | Career Guidance | Real-World Projects
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">2+</div>
+                        <div class="hero-stat-label">Years Experience</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">10+</div>
+                        <div class="hero-stat-label">Live Projects</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">100%</div>
+                        <div class="hero-stat-label">Free Resources</div>
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <a href="https://www.youtube.com/channel/UCo2Uz_3yHU9rGCesRye08xw" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-youtube"></i> Watch Free Content
+                    </a>
+                    <a href="#courses" class="btn btn-secondary">
+                        <i class="fas fa-book-open"></i> Explore Courses
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="profile-card">
+                    <div class="profile-img-container">
+                        <!-- <i class="fas fa-user-circle upload-placeholder"></i> -->
+                        <img src="img/1.jpg" alt="Profile">
+                    </div>
+                    <div class="profile-tags">
+                        <span class="profile-tag"><i class="fas fa-code"></i> Laravel Developer</span>
+                        <span class="profile-tag"><i class="fas fa-chalkboard-teacher"></i> PGT Teacher</span>
+                        <span class="profile-tag"><i class="fas fa-robot"></i> AI Enthusiast</span>
+                        <span class="profile-tag"><i class="fas fa-graduation-cap"></i> MCA Master</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about reveal" id="about">
+        <div class="section-header">
+            <div class="section-tag">Who Am I</div>
+            <h2 class="section-title">Meet Your Mentor</h2>
+            <p class="section-subtitle">Real-world developer with production experience, dedicated to empowering students</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-card">
+                <i class="fas fa-rocket about-icon"></i>
+                <h3>The Journey</h3>
+                <p>After losing my father in February 2022, I became the pillar for my family. Instead of breaking, I transformed challenges into fuel for growth. Over 2+ years, I've built production-grade ERP systems that power real businesses - from tyre retreading to tractor dealerships.</p>
+            </div>
+
+            <div class="about-card">
+                <i class="fas fa-code-branch about-icon"></i>
+                <h3>Technical Expertise</h3>
+                <p>I don't just write code - I engineer solutions. Laravel mastery, RESTful APIs, payment gateway integration, complex financial systems, and Excel automation. I've handled enterprise-level challenges that most developers never see.</p>
+            </div>
+
+            <div class="about-card">
+                <i class="fas fa-brain about-icon"></i>
+                <h3>AI-Powered Development</h3>
+                <p>I leverage AI tools not as shortcuts, but as force multipliers. I can customize AI-generated code, adapt it to complex business logic, and deliver production-ready applications at 3x speed without compromising quality.</p>
+            </div>
+
+            <div class="about-card">
+                <i class="fas fa-heart about-icon"></i>
+                <h3>My Mission</h3>
+                <p>Making quality tech education FREE and accessible. Whether you're preparing for boards or aiming to become a developer, I'm here to guide you. Education should empower, not be expensive!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses reveal" id="courses">
+        <div class="section-header">
+            <div class="section-tag">What You'll Learn</div>
+            <h2 class="section-title">Courses & Resources</h2>
+            <p class="section-subtitle">From fundamentals to advanced development - everything you need to succeed</p>
+        </div>
+
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Class 11-12 CS</h3>
+                </div>
+                <p>Complete Computer Science syllabus with CBSE board preparation, practical programming, and project guidance.</p>
+                <div class="course-features">
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Complete Syllabus Coverage</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Board Exam Preparation</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Practical Projects</span>
+                    </div>
+                </div>
+                <div class="course-price">FREE</div>
+                <a href="https://www.youtube.com/channel/UCo2Uz_3yHU9rGCesRye08xw" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-youtube"></i> Start Learning
+                </a>
+            </div>
+
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Class 11-12 IP</h3>
+                </div>
+                <p>Informatics Practices with Python, SQL, Data Handling, and complete exam preparation.</p>
+                <div class="course-features">
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Python Programming</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>SQL & Database</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Data Analysis</span>
+                    </div>
+                </div>
+                <div class="course-price">FREE</div>
+                <a href="https://www.youtube.com/channel/UCo2Uz_3yHU9rGCesRye08xw" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-youtube"></i> Start Learning
+                </a>
+            </div>
+
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>BCA & BSc CS</h3>
+                </div>
+                <p>University-level computer science, advanced programming, data structures, and algorithms.</p>
+                <div class="course-features">
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Advanced Concepts</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>DSA & Algorithms</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Semester Preparation</span>
+                    </div>
+                </div>
+                <div class="course-price">FREE</div>
+                <a href="https://www.youtube.com/channel/UCo2Uz_3yHU9rGCesRye08xw" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-youtube"></i> Start Learning
+                </a>
+            </div>
+
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                </div>
+                <p>Learn Laravel, PHP, APIs, databases, and build real-world projects from scratch.</p>
+                <div class="course-features">
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Laravel Framework</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>RESTful APIs</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Real Projects</span>
+                    </div>
+                </div>
+                <div class="course-price">FREE</div>
+                <a href="https://www.youtube.com/channel/UCo2Uz_3yHU9rGCesRye08xw" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-youtube"></i> Start Learning
+                </a>
+            </div>
+
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Tools & Career</h3>
+                </div>
+                <p>Master ChatGPT, Claude AI, career roadmaps, and modern tech trends.</p>
+                <div class="course-features">
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>AI Tools Mastery</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Career Guidance</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Industry Insights</span>
+                    </div>
+                </div>
+                <div class="course-price">FREE</div>
+                <a href="https://www.youtube.com/channel/UCo2Uz_3yHU9rGCesRye08xw" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-youtube"></i> Start Learning
+                </a>
+            </div>
+
+            <div class="course-card">
+                <span class="premium-badge">Coming Soon</span>
+                <div class="course-header">
+                    <div class="course-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Premium Courses</h3>
+                </div>
+                <p>Exclusive in-depth courses with personalized mentorship, doubt solving, and industry-ready certification.</p>
+                <div class="course-features">
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>1-on-1 Mentorship</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Live Doubt Sessions</span>
+                    </div>
+                    <div class="course-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Certification</span>
+                    </div>
+                </div>
+                <div class="course-price">Affordable</div>
+                <button class="btn btn-secondary" disabled>
+                    <i class="fas fa-bell"></i> Notify Me
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Speaker Section -->
+    <section class="speaker reveal" id="speaker">
+        <div class="section-header">
+            <div class="section-tag">Book Me</div>
+            <h2 class="section-title">Speaker & Awareness Programs</h2>
+            <p class="section-subtitle">Empower your students with real-world tech insights and career guidance</p>
+        </div>
+
+        <div class="speaker-container">
+            <div class="speaker-content">
+                <h3><i class="fas fa-microphone-alt"></i> Transform Your Institution's Tech Awareness</h3>
+                <p>I conduct engaging awareness programs, career guidance seminars, and tech workshops for schools, colleges, and communities. My sessions inspire students to embrace technology responsibly and build successful careers.</p>
+                
+                <div class="speaker-topics">
+                    <div class="topic-card">
+                        <i class="fas fa-robot"></i>
+                        <h4>AI & Technology</h4>
+                    </div>
+                    <div class="topic-card">
+                        <i class="fas fa-briefcase"></i>
+                        <h4>Career in Tech</h4>
+                    </div>
+                    <div class="topic-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Digital Safety</h4>
+                    </div>
+                    <div class="topic-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>Social Media Awareness</h4>
+                    </div>
+                    <div class="topic-card">
+                        <i class="fas fa-rocket"></i>
+                        <h4>Youth Empowerment</h4>
+                    </div>
+                    <div class="topic-card">
+                        <i class="fas fa-code"></i>
+                        <h4>Coding & Development</h4>
+                    </div>
+                </div>
+
+                <p><strong><i class="fas fa-map-marker-alt"></i> Perfect For:</strong> Schools, colleges, community centers, villages, and small towns looking for affordable yet impactful tech awareness programs.</p>
+                
+                <p><strong><i class="fas fa-rupee-sign"></i> Affordable Rates:</strong> Especially designed for small institutions and rural areas. Let's bridge the digital divide together!</p>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#contact" class="btn btn-primary" style="font-size: 1.1rem;">
+                        <i class="fas fa-phone-alt"></i> Book a Session
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact reveal" id="contact">
+        <div class="section-header">
+            <div class="section-tag">Let's Connect</div>
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">Have questions? Want to book a seminar? Let's talk!</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email</h3>
+                <p>ramprasadg469@gmail.com</p>
+                <p>visioncraftinstitute@gmail.com</p>
+
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Location</h3>
+                <p>Atarra<br>Banda, Uttar Pradesh</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3>Call</h3>
+                <p>+91-8602507957</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="https://youtube.com/@VisionCraft_Atarra" target="_blank" class="btn btn-primary" style="font-size: 1.2rem;">
+                <i class="fab fa-youtube"></i> Subscribe on YouTube
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="font-size: 1.1rem; color: var(--light); margin-bottom: 1rem;">
+            <strong>VisionCraft Institute</strong>
+        </p>
+        <p>Crafted with passion by a real developer | Education should empower, not be expensive!</p>
+        <p>PGT Computer Science Teacher | Ex-Laravel Developer (Feb 2024 - Sept 2025) | MCA Master</p>
+        
+        <div class="social-links">
+            <a href="https://youtube.com/@VisionCraft_Atarra" target="_blank" class="social-link">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/shivam-gupta-8938911b2/" class="social-link">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/C-vam1608" class="social-link">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.instagram.com/mnp2560/?next=%2F" class="social-link">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+
+        <p style="margin-top: 2rem; font-size: 0.9rem;">&copy; 2026 VisionCraft Institute. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Course card stagger animation
+        const courseCards = document.querySelectorAll('.course-card');
+        courseCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
